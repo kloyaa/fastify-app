@@ -11,6 +11,11 @@ const start = async () => {
         // Build Fastify app
         const app = await buildApp();
 
+        // Debug: Log all registered routes in development
+        if (config.env === 'development') {
+            const routes = app.printRoutes({ commonPrefix: false, includeMeta: false, includeHooks: false });
+            logger.debug('Registered routes:\n' + routes);
+        }
         // Start server
         await app.listen({
             port: config.port,

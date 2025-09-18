@@ -34,9 +34,7 @@ export const buildApp = async (): Promise<FastifyInstance> => {
 
     // Register Swagger
     if (config.env !== 'production') {
-        await app.register(swagger, {
-            ...swaggerOptions,
-        });
+        await app.register(swagger, swaggerOptions);
         await app.register(swaggerUi, swaggerUiOptions);
     }
 
