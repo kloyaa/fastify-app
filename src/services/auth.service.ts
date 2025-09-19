@@ -20,7 +20,7 @@ export class AuthService {
         const user = await User.create({
             email: data.email,
             password: hashedPassword,
-            name: data.name,
+            username: data.username,
         });
 
         const tokenPayload: ITokenPayload = {
@@ -40,7 +40,7 @@ export class AuthService {
             user: {
                 id: user._id.toString(),
                 email: user.email,
-                name: user.name,
+                username: user.username,
                 role: user.role,
             },
             tokens: {
@@ -82,7 +82,7 @@ export class AuthService {
             user: {
                 id: user._id.toString(),
                 email: user.email,
-                name: user.name,
+                username: user.username,
                 role: user.role,
             },
             tokens: {

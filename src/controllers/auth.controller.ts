@@ -17,8 +17,10 @@ export class AuthController {
         reply: FastifyReply
     ): Promise<void> {
         try {
+            console.log('request.body', request.body);
             const { error } = registerSchema.validate(request.body);
             if (error) {
+                console.log('error', error);
                 return reply.code(400).send({ error: error.details[0]?.message });
             }
 

@@ -6,7 +6,7 @@ export interface ILoginRequest {
 export interface IRegisterRequest {
     email: string;
     password: string;
-    name: string;
+    username: string;
 }
 
 export interface ITokenPayload {
@@ -19,7 +19,7 @@ export interface IAuthResponse {
     user: {
         id: string;
         email: string;
-        name: string;
+        username: string;
         role: string;
     };
     tokens: {

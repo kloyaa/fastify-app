@@ -15,9 +15,10 @@ const userSchema = new Schema<IUser>(
             required: true,
             minlength: 6,
         },
-        name: {
+        username: {
             type: String,
             required: true,
+            unique: true,
             trim: true,
         },
         role: {
